@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReservaLab · Reserva de salas e laboratórios</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ TELA DE LOGIN ============ -->
+  <section id="tela-login" class="login">
+    <div class="login-hero">
+      <div class="logo">Reserva<span>Lab</span></div>
+      <h1>Reserve salas e laboratórios sem conflito de horário.</h1>
+      <p>Professores solicitam, a coordenação aprova. Tudo em um só lugar.</p>
+    </div>
+    <form id="form-login" class="login-form" autocomplete="off">
+      <h2>Bem-vindo de volta</h2>
+      <p class="sub">Acesse com seu login e senha.</p>
+      <div id="login-erro" class="alerta erro" hidden></div>
+      <label>Login<input id="login" placeholder="seu.login" required></label>
+      <label>Senha<input id="senha" type="password" placeholder="••••••••" required></label>
+      <button class="btn primario" type="submit">Entrar</button>
+      <p class="dica">Teste: <b>adminrebirth</b> / 123 (professor) · <b>donorebirth</b> / 1234 (coordenação)</p>
+    </form>
+  </section>
+
+  <!-- ============ APLICAÇÃO ============ -->
+  <div id="app" hidden>
+    <aside class="menu">
+      <div class="logo">Reserva<span>Lab</span></div>
+      <nav id="nav"></nav>
+      <div class="usuario">
+        <div><b id="user-nome"></b><small id="user-perfil"></small></div>
+        <button id="btn-sair" class="btn fantasma">Sair</button>
+      </div>
+    </aside>
+
+    <main>
+      <div id="toast" class="toast" hidden></div>
+
+      <!-- Calendário -->
+      <section id="v-calendario" class="view">
+        <header class="topo">
+          <div><h1>Calendário</h1><p class="sub" id="cal-periodo"></p></div>
+          <div class="acoes">
+            <select id="cal-espaco"></select>
+            <button class="btn" id="cal-ant">‹ Semana</button>
+            <button class="btn" id="cal-hoje">Hoje</button>
+            <button class="btn" id="cal-prox">Semana ›</button>
+          </div>
+        </header>
+        <div class="legenda">
+          <span><i class="pt aprovada"></i>Aprovada</span>
+          <span><i class="pt pendente"></i>Pendente</span>
+        </div>
+        <div class="cartao calendario"><div id="grade"></div></div>
+      </section>
+
+      <!-- Formulário de reserva -->
+      <section id="v-nova" class="view" hidden>
+        <header class="topo"><div><h1>Solicitar reserva</h1>
+          <p class="sub">Consulte a disponibilidade e envie a solicitação para a coordenação.</p></div></header>
+        <div class="duas-colunas">
+          <form id="form-reserva" class="cartao">
+            <h3>1. Quando?</h3>
+            <div class="linha">
+              <label>Tipo
+                <select id="r-tipo"><option value="">Sala ou laboratório</option>
+                  <option value="LABORATORIO">Laboratório</option><option value="SALA">Sala</option></select></label>
+              <label>Data<input type="date" id="r-data" required></label>
+            </div>
+            <div class="linha">
+              <label>Início<input type="time" id="r-inicio" value="08:00" required></label>
+              <label>Fim<input type="time" id="r-fim" value="10:00" required></label>
+            </div>
+            <button type="button" class="btn" id="btn-consultar">Consultar disponibilidade</button>
+            <h3>2. Para quê?</h3>
+            <label>Finalidade<textarea id="r-fin" rows="3" placeholder="Ex.: Aula prática de Algoritmos II" required></textarea></label>
+            <input type="hidden" id="r-espaco">
+            <div id="r-erro" class="alerta erro" hidden></div>
+            <button class="btn primario" type="submit" id="btn-enviar" disabled>Enviar solicitação</button>
+          </form>
+          <div class="cartao">
+            <h3>Espaços no horário escolhido</h3>
+            <div id="lista-disp" class="vazio">Escolha data e horário e clique em “Consultar disponibilidade”.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Minhas reservas -->
+      <section id="v-minhas" class="view" hidden>
+        <header class="topo"><div><h1>Minhas reservas</h1><p class="sub">Acompanhe o status das suas solicitações.</p></div></header>
+        <div class="cartao"><div id="lista-minhas"></div></div>
+      </section>
+
+      <!-- Painel de aprovação -->
+      <section id="v-painel" class="view" hidden>
+        <header class="topo"><div><h1>Painel de aprovação</h1><p class="sub">Aprove ou recuse as reservas solicitadas pelos professores.</p></div></header>
+        <div class="cards-resumo" id="resumo"></div>
+        <div class="cartao"><h3>Aguardando decisão</h3><div id="lista-pendentes"></div></div>
+        <div class="cartao"><h3>Histórico de decisões</h3><div id="lista-historico"></div></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal de recusa -->
+  <div id="modal" class="modal" hidden>
+    <form id="form-recusa" class="modal-caixa">
+      <h3>Recusar reserva</h3>
+      <p class="sub" id="recusa-info"></p>
+      <label>Justificativa (obrigatória)<textarea id="recusa-just" rows="3" required></textarea></label>
+      <div class="acoes">
+        <button type="button" class="btn" id="recusa-cancelar">Voltar</button>
+        <button type="submit" class="btn perigo">Confirmar recusa</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
